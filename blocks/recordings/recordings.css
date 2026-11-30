@@ -963,7 +963,7 @@ fieldset.recordings-filter-group {
 
 .recordings-summary-outline {
   box-sizing: border-box;
-  flex: 0 0 200px;
+  flex: 0 0 240px;
   max-height: min(60vh, 640px);
   padding: var(--space-ml) var(--space-m);
   border-right: 1px solid var(--border-subtle);
@@ -1013,15 +1013,34 @@ fieldset.recordings-filter-group {
   max-height: min(60vh, 640px);
   overflow: auto;
   scrollbar-gutter: stable;
-  padding: clamp(20px, 3vw, 40px);
+  padding: clamp(20px, 2.5vw, 32px);
   font-size: 1.0625rem;
   line-height: 1.8;
   overflow-wrap: anywhere;
 }
 
 .recordings-summary-body {
-  max-width: 66ch;
-  margin-inline: auto;
+  max-width: 74ch;
+}
+
+.recordings-summary-body .talk-block details > :not(summary) {
+  margin-inline: 50px 0;
+}
+
+.recordings-summary-body .talk-block details > :last-child {
+  padding-bottom: 20px;
+}
+
+.recordings-summary-body .talk-block.talk-block-overview {
+  margin-bottom: 16px;
+}
+
+.recordings-summary-body .talk-block.talk-block-takeaways {
+  margin-bottom: 24px;
+}
+
+.recordings-summary-body .talk-group-header {
+  margin-left: 50px;
 }
 
 .recordings-summary-content:focus-visible,
@@ -1125,7 +1144,7 @@ fieldset.recordings-filter-group {
 .recordings-summary-dialog .recordings-summary-content {
   min-height: 0;
   max-height: none;
-  padding: clamp(20px, 4vw, 48px);
+  padding: clamp(20px, 3vw, 32px);
   overscroll-behavior: contain;
 }
 
