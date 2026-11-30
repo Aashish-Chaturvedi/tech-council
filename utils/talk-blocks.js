@@ -334,8 +334,10 @@ export function decorateTalkBlock(block, type) {
   const link = document.createElement('a');
   link.className = 'talk-section-link';
   link.href = `#${encodeURIComponent(id)}`;
-  link.textContent = 'Copy link';
-  link.setAttribute('aria-label', `Copy link to ${heading.textContent}`);
+  link.textContent = '#';
+  const linkLabel = `Copy link to "${heading.textContent}" to clipboard`;
+  link.setAttribute('aria-label', linkLabel);
+  link.title = linkLabel;
   link.addEventListener('click', async (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -344,13 +346,19 @@ export function decorateTalkBlock(block, type) {
     url.hash = id;
     try {
       await navigator.clipboard.writeText(url.href);
-      link.textContent = 'Copied';
-      window.setTimeout(() => { link.textContent = 'Copy link'; }, 2000);
+      link.textContent = '✓';
+      link.setAttribute('aria-label', 'Link copied');
+      link.title = 'Link copied';
+      window.setTimeout(() => {
+        link.textContent = '#';
+        link.setAttribute('aria-label', linkLabel);
+        link.title = linkLabel;
+      }, 2000);
     } catch {
       window.location.hash = id;
     }
   });
-  content.querySelector('summary').append(link);
+  content.querySelector('summary').prepend(link);
   block.replaceChildren(content);
   block.addEventListener('focusin', (event) => {
     if (event.target.classList.contains('talk-block-heading')) content.open = true;
