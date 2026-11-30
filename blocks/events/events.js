@@ -1,6 +1,7 @@
 import { decorateIcons } from '../../scripts/aem.js';
 import { fetchPlaceholders } from '../../scripts/placeholders.js';
 import normalizeSheetRow from '../../utils/sheet.js';
+import updatePageMetadata, { metadataDate, metadataList } from '../../utils/metadata.js';
 
 const EVENTS_SHEET_PATH = '/forms/events-form/events.json?sheet=events';
 const EVENTS_SHEET_ORIGIN = 'https://main--tech-council--aemsites.aem.page';
@@ -373,6 +374,31 @@ export default async function decorate(block) {
   block.appendChild(carouselWrapper);
   block.dataset.currentSlide = '0';
   block.classList.add('at-start');
+
+  if (window.location.pathname === '/events') {
+    updatePageMetadata({
+      contentType: 'event',
+      pageType: 'CollectionPage',
+      speakers: metadataList(events.flatMap((row) => metadataList(normalizeField(row.speaker)))),
+      tags: metadataList(events.flatMap((row) => metadataList(normalizeField(row.tag)))),
+      entity: {
+        '@type': 'ItemList',
+        itemListElement: events.map((row, index) => {
+          const event = { '@type': 'Event', name: normalizeField(row.title) };
+          const date = metadataDate(row.datetime);
+          // The sheet has local times without an offset; do not invent a time zone.
+          if (date) event.startDate = date;
+          const room = normalizeField(row.meetingroom);
+          if (room) event.location = { '@type': 'Place', name: room };
+          const speakers = metadataList(normalizeField(row.speaker));
+          if (speakers.length) event.performer = speakers.map((name) => ({ '@type': 'Person', name }));
+          const tags = metadataList(normalizeField(row.tag));
+          if (tags.length) event.keywords = tags;
+          return { '@type': 'ListItem', position: index + 1, item: event };
+        }),
+      },
+    });
+  }
 
   if (slides.length > 1) {
     bindCarouselEvents(block);

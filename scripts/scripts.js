@@ -12,6 +12,7 @@ import {
   loadCSS,
   sampleRUM,
 } from './aem.js';
+import updatePageMetadata from '../utils/metadata.js';
 
 /**
  * Highlights occurrences of the `highlight` query parameter in the given root element.
@@ -231,6 +232,8 @@ async function loadLazy(doc) {
     const { decorateTalkOutline } = await import('../utils/talk-blocks.js');
     decorateTalkOutline(main);
   }
+
+  updatePageMetadata({}, doc);
 
   // Highlight and optionally scroll to matches from ?highlight= query param
   if (main) highlightFromQuery(main);

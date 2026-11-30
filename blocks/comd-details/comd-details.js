@@ -1,5 +1,6 @@
 import { decorateIcons } from '../../scripts/aem.js';
 import normalizeSheetRow from '../../utils/sheet.js';
+import updatePageMetadata, { canonicalPageUrl } from '../../utils/metadata.js';
 
 function toRelativeUrl(input) {
   if (!input) return '';
@@ -93,6 +94,18 @@ export default async function decorate(block) {
 
     block.append(wrapper);
     decorateIcons(block);
+    const communityName = String(selected.title || selected.name || '').trim();
+    if (window.location.pathname === '/communities/details' && communityName) {
+      const canonical = new URL(window.location.href);
+      canonical.searchParams.set('name', selected.name || communityName);
+      updatePageMetadata({
+        title: `${communityName} | Communities`,
+        description: selected.description || '',
+        canonical: canonicalPageUrl(canonical),
+        contentType: 'community',
+        keywords: [communityName, 'Tech Council', 'Community'],
+      });
+    }
   } catch (e) {
     const fallback = document.createElement('p');
     fallback.className = 'comd-details-error';

@@ -140,6 +140,38 @@ Agent Skills directory.
 
 ## Local development
 
+### Page metadata and indexing
+
+Individual recording pages publish `speakers`, `tags`, `keywords`, `recording-date`,
+and `content-type` metadata alongside their title, description, Open Graph/Twitter
+fields and canonical URL. The canonical retains the talk identity but removes
+timestamps, listing filters and tracking parameters. JSON-LD describes the page
+and its `VideoObject`, including known speakers as contributors, topics, recording
+date, a supported embed URL and the timestamp deep-link pattern (`SeekToAction`).
+The recording date is **not** claimed as an upload/publication date. Unknown
+thumbnails, durations and upload dates are omitted; protected videos are not
+guaranteed public-search video rich results.
+
+All pages receive missing social metadata, a canonical URL and `WebSite`/`WebPage`
+structured data after their content loads. Authored titles, descriptions, images,
+keywords, canonical URLs, robots directives and JSON-LD are preserved on general
+pages. Author `speakers`, `tags`, `keywords`, `content-type` and `publication-date`
+in the EDS Metadata table where relevant; speaker names are not treated as authors.
+Community detail pages use the selected community's name and description without
+collapsing their `name` URL identity. The events page describes only the displayed
+events and their known speakers/topics/locations. Its dates omit times because the
+sheet does not specify a time-zone offset. Submitter identities, email addresses,
+comments and other incidental sheet fields are not added to metadata.
+
+These enhancements are browser-generated: a JavaScript-rendering indexer must
+crawl each distinct recording/community URL and wait for blocks to load. They do
+not update an existing Content AI index by themselves. `helix-query.yaml` also
+extracts canonical, speakers, tags, keywords, content type and recording date from
+**authored/server HTML** into both query indices; EDS does not execute these scripts
+or create separate documents for each `talk` query. Non-rendering ingestion needs
+authored metadata or the recording-sheet facts joined to each source before
+reindexing. Fragment publication and Content AI ingestion remain separate steps.
+
 ### Content AI search
 
 The `content-ai-search` EDS block provides a compact homepage search and a dedicated

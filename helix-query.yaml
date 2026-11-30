@@ -24,6 +24,14 @@ indices:
         select: head > meta[name="description"]
         value: |
           attribute(el, 'content')
+      canonical:
+        select: head > link[rel="canonical"]
+        value: |
+          attribute(el, 'href')
+      speakers:
+        select: head > meta[name="speakers"]
+        value: |
+          attribute(el, 'content')
       tags:
         select: head > meta[name="tags"]
         value: |
@@ -34,6 +42,14 @@ indices:
           attribute(el, 'content')
       keywords:
         select: head > meta[name="keywords"]
+        value: |
+          attribute(el, 'content')
+      contentType:
+        select: head > meta[name="content-type"]
+        value: |
+          attribute(el, 'content')
+      recordingDate:
+        select: head > meta[name="recording-date"]
         value: |
           attribute(el, 'content')
       lastModified:
@@ -75,6 +91,14 @@ indices:
         select: head > meta[name="description"]
         value: |
           attribute(el, 'content')
+      canonical:
+        select: head > link[rel="canonical"]
+        value: |
+          attribute(el, 'href')
+      speakers:
+        select: head > meta[name="speakers"]
+        value: |
+          attribute(el, 'content')
       tags:
         select: head > meta[name="tags"]
         value: |
@@ -85,6 +109,14 @@ indices:
           attribute(el, 'content')
       keywords:
         select: head > meta[name="keywords"]
+        value: |
+          attribute(el, 'content')
+      contentType:
+        select: head > meta[name="content-type"]
+        value: |
+          attribute(el, 'content')
+      recordingDate:
+        select: head > meta[name="recording-date"]
         value: |
           attribute(el, 'content')
       labs:
