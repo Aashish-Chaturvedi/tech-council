@@ -7,14 +7,14 @@
   border: 0;
   background: var(--background-color);
   color: var(--text-color);
-  font-family: "Adobe Clean", "Trebuchet MS", sans-serif;
+  font-family: var(--body-font-family);
   font-size: 1rem;
-  line-height: 1.5;
+  line-height: 1.7;
   overflow-wrap: anywhere;
 }
 
 .talk-block .talk-block-heading {
-  margin: 0 0 12px;
+  margin: 0;
   color: var(--text-color);
   font-size: 1.2rem;
   font-weight: 650;
@@ -23,38 +23,48 @@
   scroll-margin-top: calc(var(--nav-height) + 24px);
 }
 
-.talk-block summary {
-  position: relative;
-  padding: 14px 4px;
+.talk-block .talk-block-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px 12px;
+  min-height: 44px;
+  padding-block: 8px;
+  list-style: none;
   cursor: pointer;
-  color: var(--talk-accent);
 }
 
-.talk-block summary .talk-block-heading {
-  display: inline;
-  color: var(--text-color);
-  font-family: inherit;
-  font-size: 1.5rem;
+.talk-block .talk-block-header::-webkit-details-marker {
+  display: none;
+}
+
+.talk-block .talk-block-header::marker {
+  content: "";
+}
+
+.talk-block .talk-block-header .talk-block-heading {
+  grid-column: 1;
+  font-family: var(--heading-font-family);
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
   font-weight: 700;
-  line-height: 1.25;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
 }
 
+.talk-block .talk-block-header:focus-visible,
 .talk-block .talk-block-heading:focus-visible {
   outline: 2px solid var(--link-color);
   outline-offset: 3px;
 }
 
-.talk-block details > :not(summary) {
-  margin-inline: 22px;
-  max-width: 70ch;
-}
-
-.talk-block details > :last-child {
-  padding-bottom: 32px;
+.talk-block .talk-block-inner {
+  max-width: 74ch;
 }
 
 .talk-block .talk-section-link {
   display: inline-flex;
+  grid-column: 2;
+  grid-row: 1;
   align-items: center;
   justify-content: center;
   width: 32px;
@@ -72,21 +82,20 @@
   }
 
   .talk-block .talk-section-link:focus-visible,
-  .talk-block summary:hover .talk-section-link {
+  .talk-block .talk-block-header:hover .talk-section-link {
     opacity: 1;
   }
 }
 
 .talk-block .talk-section-time {
-  display: inline-block;
-  margin-left: 8px;
+  grid-column: 1;
+  margin: 0;
   color: var(--text-muted);
   font-size: 0.75rem;
   font-weight: 400;
   white-space: nowrap;
 }
 
-.talk-block summary:focus-visible,
 .talk-section-link:focus-visible {
   outline: 2px solid var(--link-color);
   outline-offset: 3px;
@@ -124,7 +133,7 @@
 .talk-block .talk-block-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0;
+  gap: 6px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -132,12 +141,11 @@
 
 .talk-block .talk-block-tags li {
   margin: 0;
-  padding: 0;
-}
-
-.talk-block .talk-block-tags li:not(:last-child)::after {
-  padding-right: 0.35em;
-  content: ",";
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
 }
 
 .talk-block .talk-overview-summary {
@@ -170,18 +178,13 @@
   padding-block: 0;
 }
 
-.talk-block-question summary::marker {
-  color: var(--talk-accent);
-}
-
 .talk-block .talk-question-status {
-  display: inline-block;
-  margin: 0 0 0 8px;
+  grid-column: 1;
+  margin: 0;
   color: var(--text-muted);
   font-size: 0.75rem;
 }
 
-.talk-block-question details[open] > .talk-block-meta,
 .talk-block-question .talk-question-answer {
   margin-top: 12px;
 }
@@ -191,11 +194,6 @@
   margin-bottom: 8px;
   color: var(--text-color);
   font-size: 0.8125rem;
-}
-
-.talk-block-question summary:focus-visible {
-  outline: 2px solid var(--talk-accent);
-  outline-offset: 4px;
 }
 
 .talk-block-source {
@@ -213,18 +211,21 @@
   border-bottom: 0;
 }
 
-.talk-block.talk-block-overview summary .talk-block-heading {
-  font-size: 1.5rem;
-  font-weight: 650;
+.talk-block.talk-block-overview .talk-block-heading {
+  font-size: clamp(1.5rem, 2vw, 1.75rem);
+  font-weight: 700;
 }
 
 .talk-block.talk-block-takeaways {
-  margin-bottom: 40px;
+  margin-bottom: 36px;
+  padding: 24px;
   border: 0;
+  border-radius: var(--radius-m);
+  background: var(--surface-muted);
 }
 
-.talk-block.talk-block-takeaways summary .talk-block-heading {
-  font-size: 1.25rem;
+.talk-block.talk-block-takeaways .talk-block-heading {
+  font-size: 1.375rem;
 }
 
 .talk-block.talk-block-followups,
@@ -232,8 +233,8 @@
   margin-top: 32px;
 }
 
-.talk-block.talk-block-followups summary .talk-block-heading,
-.talk-block.talk-block-source summary .talk-block-heading {
+.talk-block.talk-block-followups .talk-block-heading,
+.talk-block.talk-block-source .talk-block-heading {
   font-size: 1.25rem;
 }
 
@@ -246,13 +247,22 @@
   align-items: baseline;
   flex-wrap: wrap;
   gap: 8px 16px;
-  margin-bottom: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.talk-summary-group > .talk-topic-wrapper + .talk-topic-wrapper .talk-block,
+.talk-summary-group > .talk-question-wrapper + .talk-question-wrapper .talk-block {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .talk-group-heading {
   margin: 0;
   color: var(--text-color);
-  font-family: "Adobe Clean", "Trebuchet MS", sans-serif;
+  font-family: var(--heading-font-family);
   font-size: clamp(1.375rem, 2vw, 1.625rem);
   font-weight: 700;
   line-height: 1.35;
@@ -298,7 +308,7 @@ main.talk-summary-page > .section {
   padding: 4px 16px 4px 0;
   border-right: 1px solid var(--border-subtle);
   background: var(--background-color);
-  font-family: "Adobe Clean", "Trebuchet MS", sans-serif;
+  font-family: var(--body-font-family);
   font-size: 0.8125rem;
   line-height: 1.5;
 }
@@ -348,7 +358,12 @@ main.talk-summary-page > .section {
   outline-offset: 3px;
 }
 
-.talk-block summary:hover .talk-block-heading {
+.talk-block details[open] > .talk-block-header {
+  margin-bottom: 12px;
+}
+
+.talk-block .talk-block-header:hover .talk-block-heading,
+.talk-block .talk-block-header:focus-visible .talk-block-heading {
   color: var(--talk-accent);
 }
 
@@ -382,7 +397,6 @@ main.talk-summary-page > .section {
     gap: 4px;
   }
 
-  .talk-block-takeaways,
   .talk-block-followups {
     padding: 0;
   }
@@ -391,12 +405,8 @@ main.talk-summary-page > .section {
     padding-inline: 16px;
   }
 
-  .talk-block summary {
-    padding-block: 18px;
-  }
-
-  .talk-block summary .talk-block-heading {
-    font-size: 1.25rem;
+  .talk-block.talk-block-takeaways {
+    padding: 16px;
   }
 }
 

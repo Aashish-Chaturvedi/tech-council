@@ -1002,6 +1002,16 @@ fieldset.recordings-filter-group {
   font-weight: 600;
 }
 
+.recordings-summary-outline .talk-outline-topic {
+  padding-left: var(--space-ml);
+}
+
+.recordings-summary-outline .talk-outline-group {
+  margin-top: var(--space-m);
+  color: var(--text-color);
+  font-weight: 600;
+}
+
 .recordings-summary-jump {
   display: none;
 }
@@ -1014,8 +1024,8 @@ fieldset.recordings-filter-group {
   overflow: auto;
   scrollbar-gutter: stable;
   padding: clamp(20px, 2.5vw, 32px);
-  font-size: 1.0625rem;
-  line-height: 1.8;
+  font-size: 1rem;
+  line-height: 1.7;
   overflow-wrap: anywhere;
 }
 
@@ -1023,24 +1033,12 @@ fieldset.recordings-filter-group {
   max-width: 74ch;
 }
 
-.recordings-summary-body .talk-block details > :not(summary) {
-  margin-inline: 50px 0;
-}
-
-.recordings-summary-body .talk-block details > :last-child {
-  padding-bottom: 20px;
-}
-
 .recordings-summary-body .talk-block.talk-block-overview {
-  margin-bottom: 16px;
+  margin-bottom: var(--space-l);
 }
 
 .recordings-summary-body .talk-block.talk-block-takeaways {
-  margin-bottom: 24px;
-}
-
-.recordings-summary-body .talk-group-header {
-  margin-left: 50px;
+  margin-bottom: var(--space-l);
 }
 
 .recordings-summary-content:focus-visible,

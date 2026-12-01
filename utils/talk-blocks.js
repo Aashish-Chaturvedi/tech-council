@@ -252,18 +252,19 @@ export function decorateTalkBlock(block, type) {
   const content = document.createElement('details');
   content.className = 'talk-block-inner';
   content.open = true;
+  const header = document.createElement('summary');
+  header.className = 'talk-block-header';
+  content.append(header);
   block.classList.add('talk-block', `talk-block-${type}`);
   if (type === 'question') {
-    const question = document.createElement('summary');
-    appendHeading(question, fieldText(fields, 'question') || 'Audience question', 3);
+    appendHeading(header, fieldText(fields, 'question') || 'Audience question', 3);
     const status = fieldText(fields, 'status');
     if (status) {
       const badge = document.createElement('span');
       badge.className = 'talk-question-status';
       badge.textContent = status;
-      question.append(badge);
+      header.append(badge);
     }
-    content.append(question);
     appendMetadata(content, block, fields);
     appendContent(content, fields, 'answer', 'talk-question-answer');
     const answer = content.querySelector('.talk-question-answer');
@@ -281,9 +282,7 @@ export function decorateTalkBlock(block, type) {
       followups: 'Follow-ups & open points',
       source: 'About this summary',
     };
-    const summary = document.createElement('summary');
-    appendHeading(summary, fieldText(fields, 'title') || titles[type], type === 'topic' ? 3 : 2);
-    content.append(summary);
+    appendHeading(header, fieldText(fields, 'title') || titles[type], type === 'topic' ? 3 : 2);
     appendMetadata(content, block, fields);
     if (type === 'overview') {
       appendContent(content, fields, 'summary', 'talk-overview-summary');
@@ -329,7 +328,7 @@ export function decorateTalkBlock(block, type) {
     time.textContent = ` [${start}${end}]`;
     time.title = block.dataset.timingConfidence === 'segment'
       ? 'Enclosing transcript segment; topic boundaries are approximate.' : 'Recording time';
-    content.querySelector('summary').append(time);
+    header.append(time);
   }
   const link = document.createElement('a');
   link.className = 'talk-section-link';
@@ -358,7 +357,7 @@ export function decorateTalkBlock(block, type) {
       window.location.hash = id;
     }
   });
-  content.querySelector('summary').prepend(link);
+  header.append(link);
   block.replaceChildren(content);
   block.addEventListener('focusin', (event) => {
     if (event.target.classList.contains('talk-block-heading')) content.open = true;

@@ -805,6 +805,8 @@ function createSummaryReader(content, heading) {
     const link = document.createElement('a');
     link.href = `#${encodeURIComponent(target.id)}`;
     link.textContent = target.textContent;
+    if (target.closest('.talk-block-topic')) link.classList.add('talk-outline-topic');
+    if (target.classList.contains('talk-group-heading')) link.classList.add('talk-outline-group');
     const option = document.createElement('option');
     option.value = String(index);
     option.textContent = target.textContent;
@@ -816,6 +818,8 @@ function createSummaryReader(content, heading) {
 
   const goToSection = (index) => {
     const target = targets[index];
+    const disclosure = target.closest('details');
+    if (disclosure) disclosure.open = true;
     content.scrollTop += target.getBoundingClientRect().top
       - content.getBoundingClientRect().top - 24;
     target.focus({ preventScroll: true });
