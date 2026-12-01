@@ -52,6 +52,12 @@ export default function testTalkBlocks() {
       assert(!disclosure.open, `${type} collapses when its heading is clicked`);
       heading.click();
       assert(disclosure.open, `${type} expands when its heading is clicked again`);
+      disclosure.open = false;
+      heading.blur();
+      heading.focus();
+      assert(!disclosure.open, `${type} does not toggle just because its heading gains focus`);
+      heading.click();
+      assert(disclosure.open, `${type} reopens when a pointer focuses and clicks its heading`);
       const header = block.querySelector('summary');
       assert(getComputedStyle(header).listStyleType === 'none', `${type} has no native arrow`);
       assert(

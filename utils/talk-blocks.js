@@ -359,9 +359,6 @@ export function decorateTalkBlock(block, type) {
   });
   header.append(link);
   block.replaceChildren(content);
-  block.addEventListener('focusin', (event) => {
-    if (event.target.classList.contains('talk-block-heading')) content.open = true;
-  });
   if (!listeningForHash) {
     window.addEventListener('hashchange', openLinkedSection);
     listeningForHash = true;
