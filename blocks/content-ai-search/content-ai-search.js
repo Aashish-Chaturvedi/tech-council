@@ -385,9 +385,12 @@ function searchForm(prefix, placeholder, action, launcher) {
   const submit = element('button', 'submit');
   submit.type = 'submit';
   submit.setAttribute('aria-label', 'Search');
-  const input = element('input');
+  // the homepage prompt card wraps long questions onto new lines instead of
+  // scrolling sideways; results pages keep a single-line search field
+  const input = element(launcher ? 'textarea' : 'input');
   input.id = label.htmlFor;
-  input.type = 'search';
+  if (launcher) input.rows = 1;
+  else input.type = 'search';
   input.name = 'q';
   input.placeholder = placeholder || 'Search Tech Council...';
   input.autocomplete = 'off';
@@ -433,6 +436,12 @@ function searchForm(prefix, placeholder, action, launcher) {
   input.addEventListener('focus', updateInput);
   input.addEventListener('keydown', (event) => {
     if (event.isComposing) return;
+    // Enter searches, Shift+Enter adds a line break (multi-line launcher only)
+    if (launcher && event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault();
+      form.requestSubmit();
+      return;
+    }
     if (event.key === 'Escape' && !suggestion.hidden) {
       event.preventDefault();
       suggestion.hidden = true;
@@ -456,7 +465,7 @@ function searchForm(prefix, placeholder, action, launcher) {
     if (!form.contains(event.target)) suggestion.hidden = true;
   });
   form.addEventListener('submit', (event) => {
-    input.value = input.value.trim();
+    input.value = launcher ? input.value.replace(/\s+/g, ' ').trim() : input.value.trim();
     suggestion.hidden = true;
     if (!input.value) {
       event.preventDefault();
