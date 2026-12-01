@@ -70,6 +70,14 @@ export default function testTalkBlocks() {
         block.querySelector('.talk-section-time')?.textContent.trim() === '[0:00 - 1:30]',
         `${type} keeps its timestamp range`,
       );
+      assert(
+        getComputedStyle(block.querySelector('.talk-section-time')).display === 'none',
+        `${type} hides the timestamp from the UI`,
+      );
+      assert(
+        block.dataset.start === '0' && block.dataset.end === '90',
+        `${type} retains machine-readable timestamp attributes`,
+      );
       if (type === 'question') {
         assert(
           block.querySelector('.talk-question-answer')?.textContent.includes('Answer content.'),

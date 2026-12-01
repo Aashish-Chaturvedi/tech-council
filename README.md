@@ -30,7 +30,7 @@ npm run lint
 Structured recording summaries use the `talk-overview`, `talk-takeaways`,
 `talk-topic`, and `talk-question` EDS blocks. Sections start expanded and collapse
 by clicking their heading rows, without arrows or plus/minus controls.
-They provide direct section links, bracketed timestamps, and
+They provide direct section links, hidden timestamp metadata, and
 automatic topic/Q&A grouping. Legacy Follow-ups and Source Note blocks remain
 supported, but new summaries must not generate them or unanswered, unresolved,
 deferred, or partially answered questions. New blocks have no Timing confidence

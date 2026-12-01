@@ -88,12 +88,7 @@
 }
 
 .talk-block .talk-section-time {
-  grid-column: 1;
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.75rem;
-  font-weight: 400;
-  white-space: nowrap;
+  display: none;
 }
 
 .talk-section-link:focus-visible {
