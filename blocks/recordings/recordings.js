@@ -3,6 +3,9 @@ import parseRecordingTime, { getRecordingTime } from '../../utils/recording-time
 import { getRecordingCategory, getRecordingTags } from '../../utils/recording-fields.js';
 import updatePageMetadata, { canonicalPageUrl, metadataDate, metadataList } from '../../utils/metadata.js';
 
+// Keep the player available to re-enable once SharePoint embedding is reliable.
+const EMBEDDED_PLAYER_ENABLED = false;
+
 let playerSequence = 0;
 
 /** A field is considered empty when it's null/undefined, blank, or the number/string 0. */
@@ -1266,7 +1269,7 @@ async function renderTalkDetail(block, data, talk) {
   const tags = getRecordingTags(row);
   const speakers = metadataList(speaker);
   const recordingDate = metadataDate(row.date, true);
-  const baseEmbedUrl = getRecordingEmbedUrl(row.embedurl);
+  const baseEmbedUrl = EMBEDDED_PLAYER_ENABLED ? getRecordingEmbedUrl(row.embedurl) : '';
   const videoSchema = {
     '@type': 'VideoObject',
     '@id': `${canonicalUrl}#video`,
