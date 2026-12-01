@@ -246,46 +246,176 @@ function addSkipLink(block) {
  * loads and decorates the header, mainly the nav
  * @param {Element} block The header block element
  */
+// The account API only exists behind the Tech Council backend; on a local dev
+// server show a sample user so the profile menu can still be previewed.
+const LOCAL_HOSTS = ['localhost', '127.0.0.1'];
+const LOCAL_PREVIEW_USER = { name: 'Local Preview', email: 'local.preview@adobe.com' };
+
+const ACCOUNT_LINKS = [
+  { label: 'Submit a talk', href: '/speaker' },
+  { label: 'Send feedback', href: '/feedback' },
+];
+
+let popoverCount = 0;
+
+function setPopoverOpen(tool, open) {
+  if (open) {
+    document.querySelectorAll('header .nav-tool.is-open').forEach((other) => {
+      if (other !== tool) setPopoverOpen(other, false);
+    });
+  }
+  tool.classList.toggle('is-open', open);
+  tool.querySelector('.nav-tool-button').setAttribute('aria-expanded', String(open));
+  tool.querySelector('.nav-popover').hidden = !open;
+}
+
 /**
- * Shows the signed-in user with Sign out, or Sign in, from the Tech Council backend.
- * Without the backend (e.g. aem.page) nothing is shown.
+ * Creates a header tool: a round icon button that toggles a popover below it.
+ * Closes on Escape, outside click, or when keyboard focus leaves it.
  */
-async function decorateAccount(nav) {
-  let resp;
-  try {
-    resp = await fetch('/api/me', { credentials: 'same-origin', headers: { Accept: 'application/json' } });
-  } catch {
-    return;
-  }
-  const account = document.createElement('div');
-  account.className = 'nav-account';
-  if (resp.ok) {
-    const me = await resp.json().catch(() => null);
-    if (!me) return;
-    const name = document.createElement('span');
-    name.className = 'nav-account-name';
-    name.textContent = me.name || (me.email || '').split('@')[0];
-    if (me.email) name.title = me.email;
-    const signOut = document.createElement('a');
-    signOut.href = '/api/auth/logout';
-    signOut.textContent = 'Sign out';
-    account.append(name, signOut);
-  } else if (resp.status === 401) {
-    const signIn = document.createElement('a');
-    const here = `${window.location.pathname}${window.location.search}`;
-    signIn.href = `/api/auth/login?rd=${encodeURIComponent(here)}`;
-    signIn.textContent = 'Sign in';
-    account.append(signIn);
-  } else {
-    return;
-  }
+function createTool(className, label, { onOpen } = {}) {
+  popoverCount += 1;
+  const tool = document.createElement('div');
+  tool.className = `nav-tool ${className}`;
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'nav-tool-button';
+  button.setAttribute('aria-label', label);
+  button.setAttribute('aria-expanded', 'false');
+
+  const panel = document.createElement('div');
+  panel.id = `nav-popover-${popoverCount}`;
+  panel.className = 'nav-popover';
+  panel.hidden = true;
+  button.setAttribute('aria-controls', panel.id);
+
+  button.addEventListener('click', () => {
+    const open = !tool.classList.contains('is-open');
+    setPopoverOpen(tool, open);
+    if (open && onOpen) onOpen();
+  });
+  tool.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !tool.classList.contains('is-open')) return;
+    e.stopPropagation();
+    setPopoverOpen(tool, false);
+    button.focus();
+  });
+  tool.addEventListener('focusout', (e) => {
+    if (e.relatedTarget && !tool.contains(e.relatedTarget)) setPopoverOpen(tool, false);
+  });
+  document.addEventListener('click', (e) => {
+    if (tool.classList.contains('is-open') && !tool.contains(e.target)) setPopoverOpen(tool, false);
+  });
+
+  tool.append(button, panel);
+  return { tool, button, panel };
+}
+
+function getTools(nav) {
   let tools = nav.querySelector('.nav-tools');
   if (!tools) {
     tools = document.createElement('div');
     tools.className = 'nav-tools';
     nav.append(tools);
   }
-  tools.append(account);
+  return tools;
+}
+
+function initials(user) {
+  const source = (user.name || '').trim() || (user.email || '').split('@')[0];
+  const parts = source.split(/[\s._-]+/).filter(Boolean);
+  return parts.slice(0, 2).map((part) => part[0]).join('').toUpperCase() || '?';
+}
+
+function createAvatar(user, size) {
+  const avatar = document.createElement('span');
+  avatar.className = `nav-avatar nav-avatar-${size}`;
+  const picture = user.picture || user.avatar;
+  if (picture) {
+    const img = document.createElement('img');
+    img.src = picture;
+    img.alt = '';
+    avatar.append(img);
+  } else {
+    avatar.textContent = initials(user);
+  }
+  return avatar;
+}
+
+async function fetchAccount() {
+  try {
+    const resp = await fetch('/api/me', { credentials: 'same-origin', headers: { Accept: 'application/json' } });
+    if (resp.ok) {
+      const user = await resp.json().catch(() => null);
+      return user ? { user } : null;
+    }
+    if (resp.status === 401) return { signedOut: true };
+  } catch {
+    // backend unreachable — fall through
+  }
+  return LOCAL_HOSTS.includes(window.location.hostname) ? { user: LOCAL_PREVIEW_USER } : null;
+}
+
+/**
+ * Profile menu: avatar button opening the signed-in user's card with quick
+ * links and Sign out; Sign in when signed out. Hidden when no backend answers.
+ */
+async function decorateAccount(nav) {
+  const account = await fetchAccount();
+  if (!account) return;
+  const tools = getTools(nav);
+
+  if (account.signedOut) {
+    const signIn = document.createElement('a');
+    const here = `${window.location.pathname}${window.location.search}`;
+    signIn.href = `/api/auth/login?rd=${encodeURIComponent(here)}`;
+    signIn.className = 'nav-signin button';
+    signIn.textContent = 'Sign in';
+    tools.append(signIn);
+    return;
+  }
+
+  const { user } = account;
+  const displayName = user.name || (user.email || '').split('@')[0];
+  const { tool, button, panel } = createTool('nav-account', `Account: ${displayName}`);
+  button.append(createAvatar(user, 's'));
+  button.title = displayName;
+
+  const card = document.createElement('div');
+  card.className = 'nav-account-card';
+  const who = document.createElement('div');
+  who.className = 'nav-account-who';
+  const name = document.createElement('p');
+  name.className = 'nav-account-name';
+  name.textContent = displayName;
+  who.append(name);
+  if (user.email) {
+    const email = document.createElement('p');
+    email.className = 'nav-account-email';
+    email.textContent = user.email;
+    who.append(email);
+  }
+  card.append(createAvatar(user, 'l'), who);
+
+  const links = document.createElement('ul');
+  links.className = 'nav-account-links';
+  ACCOUNT_LINKS.forEach(({ label, href }) => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = href;
+    link.textContent = label;
+    item.append(link);
+    links.append(item);
+  });
+
+  const signOut = document.createElement('a');
+  signOut.href = '/api/auth/logout';
+  signOut.className = 'nav-account-signout';
+  signOut.textContent = 'Sign out';
+
+  panel.append(card, links, signOut);
+  tools.append(tool);
 }
 
 export default async function decorate(block) {

@@ -1,4 +1,4 @@
-/* Hero Quote Block - Improved Typography & Spacing */
+/* Hero Quote Block - Experience Cloud style greeting over the gradient band */
 
 /* Override default block spacing */
 main > .hero-quote-container {
@@ -6,71 +6,112 @@ main > .hero-quote-container {
 }
 
 .hero-quote {
-  padding: 48px 0 24px;
+  padding: var(--tc-space-500) 0 var(--tc-space-400);
 }
 
 .hero-quote blockquote {
   margin: 0 auto;
-  padding: 0 24px;
-  max-width: 1000px;
-  text-align: left;
+  padding: 0 var(--tc-space-300);
+  max-width: 880px;
+  text-align: center;
 }
 
 .hero-quote-quotation {
-  font-size: 28px;
-  font-weight: 700;
-  line-height: 1.25;
-  margin: 0 0 20px;
-  color: var(--text-color);
-  letter-spacing: -0.02em;
+  font-size: var(--tc-font-size-700);
+  font-weight: var(--tc-font-weight-extra-bold);
+  line-height: var(--tc-line-height-display);
+  margin: 0 0 var(--tc-space-200);
+  color: var(--tc-color-text-strong);
 }
 
 .hero-quote-attribution {
-  font-size: 14.58px;
+  max-width: 720px;
+  margin: 0 auto;
+  font-size: var(--tc-font-size-200);
   font-weight: 400;
-  line-height: 1.75;
-  color: var(--text-color);
-  text-align: left;
-  opacity: 0.85;
+  line-height: var(--tc-line-height-body);
+  color: var(--tc-color-text-heading);
 }
 
 @media (width >= 600px) {
   .hero-quote {
-    padding: 56px 0 28px;
-  }
-
-  .hero-quote blockquote {
-    padding: 0 40px;
+    padding: var(--tc-space-600) 0 var(--tc-space-500);
   }
 
   .hero-quote-quotation {
-    font-size: 36px;
-    margin-bottom: 24px;
-  }
-
-  .hero-quote-attribution {
-    font-size: 16.2px;
-    line-height: 1.8;
+    font-size: var(--tc-font-size-900);
   }
 }
 
 @media (width >= 900px) {
   .hero-quote {
-    padding: 64px 0 32px;
-  }
-
-  .hero-quote blockquote {
-    padding: 0 60px;
-  }
-
-  .hero-quote-quotation {
-    font-size: 42px;
-    margin-bottom: 28px;
+    padding: var(--tc-space-800) 0 var(--tc-space-600);
   }
 
   .hero-quote-attribution {
-    font-size: 17.82px;
-    line-height: 1.85;
+    font-size: var(--tc-font-size-300);
+  }
+}
+
+/*
+ * EXC home "widgets": below the greeting, every block sits on its own white
+ * panel; a section heading and the block that follows it share one panel.
+ */
+main > .hero-quote-container ~ .section {
+  margin: 0;
+  padding: 0;
+}
+
+main > .hero-quote-container ~ .section > div {
+  box-sizing: border-box;
+  width: min(100% - 2 * var(--tc-space-200), var(--container-max-width));
+  margin: 0 auto var(--tc-space-200);
+  padding: var(--tc-space-200) 20px 20px;
+  background-color: var(--tc-color-surface);
+  border-radius: var(--tc-radius-card);
+}
+
+/* widget header row */
+main > .hero-quote-container ~ .section > .section-heading-wrapper {
+  margin-bottom: 0;
+  padding-top: 14px;
+  padding-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+main > .hero-quote-container ~ .section > .section-heading-wrapper + div {
+  padding-top: 10px;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+main > .hero-quote-container ~ .section > div:has(> .block:empty) {
+  display: none;
+}
+
+/* homepage promo banners (Be the next speaker / feedback) are retired from the
+   dashboard; note-style CTAs elsewhere (e.g. /speaker email note) stay */
+main > .hero-quote-container ~ .section > .carousel-cta-wrapper:has(.carousel-cta-card:not(.is-note)) {
+  display: none;
+}
+
+/* the AI prompt card sits on the canvas between the greeting and the widgets, like EXC */
+main > .hero-quote-container ~ .section > .doc-search-wrapper:has(.content-ai-search-launcher) {
+  margin-bottom: var(--tc-space-500);
+  padding: 0;
+  background-color: transparent;
+}
+
+/* breathing room above the footer, independent of which panel ends the page
+   (32px + the last panel's 16px margin = 48px) */
+main:has(> .hero-quote-container) {
+  padding-bottom: var(--tc-space-400);
+}
+
+@media (width >= 600px) {
+  main > .hero-quote-container ~ .section > div {
+    width: min(100% - 2 * var(--tc-space-400), var(--container-max-width));
   }
 }
 

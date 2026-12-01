@@ -44,7 +44,7 @@
 }
 
 .content-ai-search-launcher {
-  max-width: 880px;
+  max-width: 800px;
   margin-inline: auto;
 }
 
@@ -210,101 +210,154 @@
   background: var(--surface-tint-light);
 }
 
-.content-ai-search-launcher .content-ai-search-label {
-  display: block;
-  margin-block-end: 8px;
-  color: var(--text-color);
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.content-ai-search-launcher .content-ai-search-input-group {
-  position: relative;
-}
-
+/* homepage launcher: Experience Cloud style prompt card with suggestion chips */
 .content-ai-search-launcher .content-ai-search-field {
-  padding: 7px 8px;
-  border-color: var(--text-soft-muted);
-  border-radius: var(--radius-m);
-  box-shadow: var(--shadow-sm);
-}
-
-.content-ai-search-launcher .content-ai-search-field:hover {
-  border-color: var(--text-soft);
-}
-
-.content-ai-search-launcher .content-ai-search-field:focus-within {
-  border-color: var(--link-color);
-}
-
-.content-ai-search-launcher .content-ai-search-field input {
-  font-size: 18px;
-  line-height: 1.5;
-}
-
-.content-ai-search.content-ai-search-launcher button:is(.content-ai-search-submit, .content-ai-search-clear) {
-  flex-basis: 48px;
-  width: 48px;
-  border-radius: 8px;
-  background-size: 22px;
-}
-
-.content-ai-search-launcher button.content-ai-search-submit:hover {
-  background-color: var(--surface-tint-light);
-}
-
-.content-ai-search-launcher .content-ai-search-hint {
-  margin: 10px 0 0;
-  color: var(--text-muted);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.content-ai-search.content-ai-search-launcher button.content-ai-search-suggestion {
   display: grid;
-  grid-template-columns: 20px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  inset-block-start: calc(100% + 8px);
-  padding: 14px 16px;
-  border-radius: var(--radius-m);
-  box-shadow: var(--shadow-md);
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  grid-template-areas:
+    'icon input clear'
+    '. . submit';
+  align-items: start;
+  gap: var(--tc-space-100) 10px;
+  box-sizing: border-box;
+  min-height: 128px;
+  padding: 18px var(--tc-space-200) var(--tc-space-200) 20px;
+  border: 0;
+  border-radius: var(--tc-radius-l);
+  background: rgb(255 255 255 / 94%);
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 80%),
+    0 6px 28px rgb(255 103 204 / 16%),
+    0 2px 10px rgb(82 88 228 / 10%);
+  cursor: text;
+  transition: box-shadow 160ms ease;
 }
 
-.content-ai-search-launcher .content-ai-search-suggestion::before {
-  width: 20px;
-  height: 20px;
-  background: url('./search.svg') no-repeat center / contain;
+/* decorative AI sparkle; the arrow button is the only submit control */
+.content-ai-search-launcher .content-ai-search-field::before {
+  grid-area: icon;
+  width: 24px;
+  height: 24px;
+  background: url('./sparkle.svg') no-repeat center / contain;
   content: '';
 }
 
-.content-ai-search-launcher .content-ai-search-suggestion-text {
-  display: grid;
-  min-width: 0;
-  gap: 2px;
+.content-ai-search-launcher .content-ai-search-field:focus-within {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--tc-color-focus),
+    0 6px 28px rgb(255 103 204 / 16%),
+    0 2px 10px rgb(82 88 228 / 10%);
 }
 
-.content-ai-search-launcher .content-ai-search-suggestion-query {
-  overflow: hidden;
-  font-size: 16px;
-  font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.content-ai-search-launcher .content-ai-search-field input {
+  grid-area: input;
+  min-height: 24px;
+  padding: 0;
+  background: transparent;
+  color: var(--tc-color-text-strong);
+  font-size: var(--tc-font-size-200);
+  line-height: 24px;
 }
 
-.content-ai-search-launcher .content-ai-search-suggestion-caption,
-.content-ai-search-launcher .content-ai-search-suggestion-key {
-  color: var(--text-muted);
-  font-size: 12px;
+.content-ai-search-launcher .content-ai-search-field input:focus-visible {
+  outline: none;
+}
+
+.content-ai-search.content-ai-search-launcher button.content-ai-search-clear {
+  grid-area: clear;
+  flex-basis: auto;
+  width: 24px;
+  min-height: 24px;
+  height: 24px;
+  border-radius: var(--tc-radius-full);
+  background-size: 22px;
+}
+
+.content-ai-search.content-ai-search-launcher button.content-ai-search-submit {
+  grid-area: submit;
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tc-control-height-m);
+  min-height: var(--tc-control-height-m);
+  height: var(--tc-control-height-m);
+  border-radius: var(--tc-radius-full);
+  background: var(--tc-color-accent);
+  color: var(--tc-color-on-accent);
+}
+
+.content-ai-search.content-ai-search-launcher button.content-ai-search-submit::before {
+  width: 16px;
+  height: 16px;
+  background-color: currentcolor;
+  mask: url('./arrow-up.svg') no-repeat center / contain;
+  content: '';
+}
+
+.content-ai-search.content-ai-search-launcher button.content-ai-search-submit:hover {
+  background: var(--tc-color-accent-hover);
+  color: var(--tc-color-on-accent);
+}
+
+/* nothing typed yet: quiet grey arrow, like the EXC prompt */
+.content-ai-search.content-ai-search-launcher .content-ai-search-field:has(input:placeholder-shown) button.content-ai-search-submit {
+  background: var(--tc-color-control);
+  color: var(--tc-color-text-subdued);
+  cursor: default;
+}
+
+.content-ai-search-launcher .content-ai-search-hint {
+  margin: var(--tc-space-150) 0 0;
+  color: var(--tc-color-text-subdued);
+  font-size: var(--tc-font-size-75);
   line-height: 1.5;
+  text-align: center;
 }
 
-.content-ai-search-launcher .content-ai-search-suggestion-key {
-  padding: 3px 7px;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-xs);
-  font-family: inherit;
+.content-ai-search-launcher .content-ai-search-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--tc-space-100);
+  margin: var(--tc-space-300) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.content-ai-search-launcher .content-ai-search-prompts > * {
+  margin: 0;
+}
+
+.content-ai-search-launcher a.content-ai-search-prompt:any-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--tc-control-height-m);
+  box-sizing: border-box;
+  padding: 0 var(--tc-space-200) 0 var(--tc-space-150);
+  border-radius: var(--tc-radius-full);
+  background: rgb(0 0 0 / 6%);
+  color: var(--tc-color-control-text);
+  font-size: var(--tc-font-size-100);
+  font-weight: var(--tc-font-weight-bold);
+  line-height: 18px;
+  text-decoration: none;
+}
+
+.content-ai-search-launcher a.content-ai-search-prompt::before {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  background-color: currentcolor;
+  mask: url('./prompt-arrow.svg') no-repeat center / contain;
+  content: '';
+}
+
+.content-ai-search-launcher a.content-ai-search-prompt:hover {
+  background: rgb(0 0 0 / 11%);
+  color: var(--tc-color-text-strong);
 }
 
 .content-ai-search-ai-header {
@@ -730,19 +783,7 @@
   }
 
   .content-ai-search-launcher .content-ai-search-field {
-    padding: 3px 4px;
-  }
-
-  .content-ai-search-launcher .content-ai-search-field input {
-    font-size: 16px;
-  }
-
-  .content-ai-search.content-ai-search-launcher button.content-ai-search-suggestion {
-    grid-template-columns: 20px minmax(0, 1fr);
-  }
-
-  .content-ai-search-launcher .content-ai-search-suggestion-key {
-    display: none;
+    min-height: 112px;
   }
 
   .content-ai-search-ai-panel {

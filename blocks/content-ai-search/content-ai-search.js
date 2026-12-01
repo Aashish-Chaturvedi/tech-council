@@ -402,23 +402,21 @@ function searchForm(prefix, placeholder, action, launcher) {
   const suggestion = element('button', 'suggestion');
   suggestion.type = 'submit';
   suggestion.hidden = true;
-  const suggestionQuery = launcher ? element('span', 'suggestion-query') : suggestion;
   field.append(submit, input, clear);
   if (launcher) {
-    label.className = 'content-ai-search-label';
+    // prompt card: the round arrow submits, so no "search for …" dropdown is needed
     label.id = `${prefix}-label`;
     form.setAttribute('aria-labelledby', label.id);
-    const group = element('div', 'input-group');
-    const hint = element('p', 'hint', 'Find recordings, events and community resources.');
+    submit.setAttribute('aria-label', 'Submit search');
+    // tab order follows the card: text, clear, then the arrow in the bottom corner
+    field.append(submit);
+    const hint = element('p', 'hint', 'Find recordings, events and community resources. AI answers may be inaccurate, so check before using.');
     hint.id = `${prefix}-hint`;
     input.setAttribute('aria-describedby', hint.id);
-    const suggestionText = element('span', 'suggestion-text');
-    suggestionText.append(suggestionQuery, element('span', 'suggestion-caption', 'Search Tech Council'));
-    const shortcut = element('kbd', 'suggestion-key', 'Enter');
-    shortcut.setAttribute('aria-hidden', 'true');
-    suggestion.append(suggestionText, shortcut);
-    group.append(field, suggestion);
-    form.append(label, group, hint);
+    field.addEventListener('click', (event) => {
+      if (event.target === field) input.focus();
+    });
+    form.append(label, field, hint);
   } else {
     form.append(label, field, suggestion);
   }
@@ -426,9 +424,9 @@ function searchForm(prefix, placeholder, action, launcher) {
   function updateInput() {
     const text = input.value.trim();
     clear.hidden = !input.value;
-    suggestionQuery.textContent = text;
+    suggestion.textContent = text;
     suggestion.setAttribute('aria-label', text ? `Search for "${text}"` : 'Search');
-    suggestion.hidden = !text || document.activeElement !== input;
+    suggestion.hidden = launcher || !text || document.activeElement !== input;
   }
 
   input.addEventListener('input', updateInput);
@@ -477,6 +475,30 @@ function searchForm(prefix, placeholder, action, launcher) {
   };
 }
 
+const DEFAULT_PROMPTS = [
+  'What are the latest MCP talks?',
+  'Show recordings on AI testing',
+  'How can I become a speaker?',
+];
+
+/** One-click prompt chips under the launcher; each opens the results page for it. */
+function promptChips(value, action) {
+  const prompts = (value ? value.split(/[\n,]/) : DEFAULT_PROMPTS)
+    .map((prompt) => prompt.trim())
+    .filter(Boolean)
+    .slice(0, 3);
+  const list = element('ul', 'prompts');
+  list.setAttribute('aria-label', 'Suggested searches');
+  prompts.forEach((prompt) => {
+    const link = element('a', 'prompt', prompt);
+    link.href = `${action}?q=${encodeURIComponent(prompt)}`;
+    const item = element('li');
+    item.append(link);
+    list.append(item);
+  });
+  return list;
+}
+
 export default function decorate(block) {
   const config = readBlockConfig(block);
   const baseUrl = safeUrl(config['base-url']);
@@ -501,7 +523,7 @@ export default function decorate(block) {
   );
   if (launcher) {
     block.classList.add('content-ai-search-launcher');
-    block.append(form);
+    block.append(form, promptChips(config.suggestions, form.action));
     return;
   }
 

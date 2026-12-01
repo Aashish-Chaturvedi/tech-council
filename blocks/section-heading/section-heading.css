@@ -1,17 +1,55 @@
+/* the block and its inner container share the class; only space the outer block */
 .section-heading {
   text-align: left;
-  margin: var(--space-xl) 0 var(--space-m) 0;
+  margin: 0;
+}
+
+.section-heading.block {
+  margin: var(--tc-space-400) 0 var(--tc-space-200);
 }
 
 .section-heading h2 {
-  margin: 0 0 var(--space-s) 0;
-  font-size: var(--heading-font-size-l);
-  font-family: var(--heading-font-family);
+  margin: 0 0 var(--tc-space-50) 0;
+  font-family: var(--tc-font-family);
+  font-size: var(--tc-font-size-300);
+  font-weight: var(--tc-font-weight-bold);
+  line-height: var(--tc-line-height-heading);
+  letter-spacing: normal;
+  color: var(--tc-color-text-heading);
 }
 
 .section-heading p {
   margin: 0;
   max-width: var(--content-max-width-narrow);
-  font-size: var(--body-font-size-xs);
-  color: var(--text-color);
-} 
+  font-size: var(--tc-font-size-100);
+  line-height: var(--tc-line-height-body);
+  color: var(--tc-color-text-subdued);
+}
+
+/* Don't reserve space for an empty heading */
+.section-heading.block:not(:has(h2, p)) {
+  display: none;
+}
+
+/* No extra top gap when the heading opens a homepage widget panel */
+.hero-quote-container ~ .section > .section-heading-wrapper .section-heading.block {
+  margin: 0;
+}
+
+/* When a heading opens the page (e.g. /resources) it acts as the page title */
+main > .section:first-child > .section-heading-wrapper:first-child .section-heading.block {
+  margin: var(--tc-space-500) 0 var(--tc-space-300);
+}
+
+main > .section:first-child > .section-heading-wrapper:first-child .section-heading h2 {
+  margin-bottom: var(--tc-space-100);
+  font-size: clamp(var(--tc-font-size-600), 1.25rem + 1vw, var(--tc-font-size-800));
+  font-weight: var(--tc-font-weight-extra-bold);
+  line-height: var(--tc-line-height-display);
+  color: var(--tc-color-text-strong);
+}
+
+main > .section:first-child > .section-heading-wrapper:first-child .section-heading p {
+  font-size: var(--tc-font-size-200);
+  color: var(--tc-color-text);
+}

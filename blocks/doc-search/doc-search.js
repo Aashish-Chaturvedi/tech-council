@@ -895,6 +895,7 @@ export default async function decorate(block) {
         ['results-page', '/search'],
         ['placeholder', getMetadata('content-ai-search-placeholder') || 'Ask a question or enter a topic'],
         ['notice-text', getMetadata('content-ai-search-notice')],
+        ['suggestions', getMetadata('content-ai-search-suggestions')],
         ['results-size', '6'],
       ].map(([key, value]) => [key, document.createTextNode(value)]));
       block.replaceChildren(...search.childNodes);

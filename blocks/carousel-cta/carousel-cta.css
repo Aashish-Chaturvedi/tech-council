@@ -48,7 +48,7 @@
   justify-content: center;
 }
 
-/* The content card — mirrors the event card look */
+/* The content card — Experience Cloud card: white surface + 2px ring */
 .carousel-cta-card {
   width: 100%;
   max-width: none;
@@ -57,20 +57,13 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 16px;
-  padding: 44px 40px;
-  background:
-    linear-gradient(135deg, color-mix(in srgb, var(--link-color) 6%, transparent), transparent 60%),
-    var(--event-card-bg);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgb(255 255 255 / 50%);
-  border-radius: var(--radius-m);
-  box-shadow:
-    0 1px 2px rgb(0 29 38 / 5%),
-    0 4px 16px rgb(0 29 38 / 4%);
-  transition:
-    transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  gap: var(--tc-space-200);
+  box-sizing: border-box;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 /* Horizontal banner layout on larger screens */
@@ -80,15 +73,15 @@
     align-items: center;
     justify-content: space-between;
     text-align: left;
-    gap: 40px;
-    padding: 40px 56px;
+    gap: var(--tc-space-500);
+    padding: 0;
   }
 
   .carousel-cta .carousel-cta-card .carousel-cta-text {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: var(--tc-space-50);
   }
 
   .carousel-cta .carousel-cta-button {
@@ -102,7 +95,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: var(--tc-space-50);
 }
 
 /* Safety net: neutralize any stray list markers from authored content */
@@ -121,63 +114,47 @@
 .carousel-cta .carousel-cta-title,
 .carousel-cta .carousel-cta-card :is(h1, h2, h3, h4, h5, h6) {
   margin: 0;
-  font-family: var(--heading-font-family);
-  font-weight: 700;
-  color: var(--link-color);
-  font-size: var(--heading-font-size-m);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-family: var(--tc-font-family);
+  font-weight: var(--tc-font-weight-extra-bold);
+  color: var(--tc-color-text-strong);
+  font-size: var(--tc-font-size-500);
+  line-height: 26px;
+  letter-spacing: normal;
 }
 
 .carousel-cta .carousel-cta-description {
   margin: 0;
   max-width: 48ch;
-  font-family: var(--body-font-family);
-  font-size: var(--body-font-size-s);
-  color: var(--text-muted);
-  line-height: 1.6;
+  font-family: var(--tc-font-family);
+  font-size: var(--tc-font-size-100);
+  color: var(--tc-color-text);
+  line-height: var(--tc-line-height-body);
 }
 
+/* Global 32px accent pill button, laid out with a trailing arrow */
 .carousel-cta .carousel-cta-button,
 .carousel-cta .carousel-cta-button:any-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin-top: 8px;
-  padding: 15px 38px;
-  font-family: var(--body-font-family);
-  font-size: var(--body-font-size-s);
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  color: #fff;
-  background: linear-gradient(135deg,
-    var(--link-color),
-    color-mix(in srgb, var(--link-color) 70%, #8a6bff));
-  border: none;
-  border-radius: 999px;
+  gap: var(--tc-space-100);
+  margin: var(--tc-space-100) 0 0;
   text-decoration: none;
-  box-shadow: 0 8px 20px color-mix(in srgb, var(--link-color) 32%, transparent);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
-/* Arrow that nudges on hover */
 .carousel-cta .carousel-cta-button::after {
   content: '→';
   font-size: 1.05em;
   line-height: 1;
-  transition: transform 0.2s ease;
 }
 
 .carousel-cta .carousel-cta-button:hover {
-  color: #fff;
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px color-mix(in srgb, var(--link-color) 45%, transparent);
-  filter: brightness(1.05);
+  color: var(--tc-color-on-accent);
 }
 
-.carousel-cta .carousel-cta-button:hover::after {
-  transform: translateX(4px);
+.carousel-cta .carousel-cta-button:focus-visible {
+  outline: none;
+  box-shadow: var(--tc-focus-ring);
 }
 
 /* ---- Note mode: centered message with an inline link ---- */
@@ -192,22 +169,71 @@
 .carousel-cta .carousel-cta-card.is-note p,
 .carousel-cta .carousel-cta-card.is-note :is(h1, h2, h3, h4, h5, h6) {
   margin: 0;
-  font-family: var(--body-font-family);
-  font-size: var(--body-font-size-m);
-  font-weight: 600;
-  line-height: 1.5;
+  font-family: var(--tc-font-family);
+  font-size: var(--tc-font-size-200);
+  font-weight: var(--tc-font-weight-regular);
+  line-height: var(--tc-line-height-body);
   letter-spacing: normal;
-  color: var(--text-color);
+  color: var(--tc-color-text);
   max-width: 60ch;
 }
 
 .carousel-cta .carousel-cta-card.is-note .carousel-cta-link:any-link {
   color: var(--link-color);
-  font-weight: 700;
+  font-weight: var(--tc-font-weight-bold);
   text-decoration: underline !important;
   text-underline-offset: 2px;
 }
 
 .carousel-cta .carousel-cta-card.is-note .carousel-cta-link:hover {
   color: var(--link-hover-color);
+}
+
+/* Multi-slide controls: quiet round icon buttons and grey dots */
+.carousel.carousel-cta .carousel-navigation-buttons button {
+  width: var(--tc-control-height-l);
+  min-height: 0;
+  height: var(--tc-control-height-l);
+  border: 0;
+  background-color: var(--tc-color-surface);
+  box-shadow: var(--tc-card-ring);
+  backdrop-filter: none;
+  color: var(--tc-color-control-text);
+}
+
+.carousel.carousel-cta .carousel-navigation-buttons button:hover,
+.carousel.carousel-cta .carousel-navigation-buttons button:focus {
+  background-color: var(--tc-color-control);
+  color: var(--tc-color-control-text);
+}
+
+.carousel.carousel-cta .carousel-navigation-buttons button:focus-visible {
+  outline: none;
+  box-shadow: var(--tc-focus-ring);
+}
+
+.carousel.carousel-cta .carousel-navigation-buttons button::after {
+  height: 8px;
+  width: 8px;
+}
+
+.carousel.carousel-cta .carousel-slide-indicators {
+  gap: var(--tc-space-100);
+  padding: var(--tc-space-150) 0 0;
+  background-color: transparent;
+  border-radius: 0;
+}
+
+.carousel.carousel-cta .carousel-slide-indicator button {
+  width: var(--tc-space-100);
+  min-height: 0;
+  height: var(--tc-space-100);
+  border: 0;
+  background-color: var(--tc-gray-400);
+}
+
+.carousel.carousel-cta .carousel-slide-indicator button:disabled,
+.carousel.carousel-cta .carousel-slide-indicator button:hover,
+.carousel.carousel-cta .carousel-slide-indicator button:focus-visible {
+  background-color: var(--tc-color-control-text);
 }

@@ -9,33 +9,40 @@
 
 .com-events > ul > li {
   position: relative;
-  background: var(--background-color);
-  border-radius: var(--radius-m);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-sm);
+  background: var(--tc-color-surface);
+  border-radius: var(--tc-radius-card);
+  border: 0;
+  box-shadow: var(--tc-card-ring);
   overflow: hidden;
-  padding: calc(var(--event-card-header-height) - var(--space-m)) var(--space-m) var(--space-s);
-  min-height: 252px;
+  padding: calc(var(--tc-space-300) + 4px) var(--tc-space-300) var(--tc-space-200);
+  min-height: 200px;
+  transition: box-shadow 0.13s ease;
 }
 
+.com-events > ul > li:hover,
+.com-events > ul > li:focus-within {
+  box-shadow: 0 0 0 2px var(--tc-color-border-strong);
+}
+
+/* Per-card accent: thin 4px top bar instead of a gradient header */
 .com-events > ul > li::before {
   content: '';
   position: absolute;
   inset: 0 0 auto;
-  height: var(--event-card-header-height);
-  background: linear-gradient(180deg, var(--event-accent-purple) 0%, var(--event-accent-purple-light) 46%, transparent 100%);
+  height: 4px;
+  background: var(--event-accent-purple);
 }
 
 .com-events > ul > li:nth-child(2)::before {
-  background: linear-gradient(180deg, var(--event-accent-blue) 0%, var(--event-accent-blue-light) 46%, transparent 100%);
+  background: var(--event-accent-blue);
 }
 
 .com-events > ul > li:nth-child(3)::before {
-  background: linear-gradient(180deg, var(--event-accent-green) 0%, var(--event-accent-green-light) 46%, transparent 100%);
+  background: var(--event-accent-green);
 }
 
 .com-events > ul > li:nth-child(4)::before {
-  background: linear-gradient(180deg, var(--event-accent-amber) 0%, var(--event-accent-amber-light) 46%, transparent 100%);
+  background: var(--event-accent-amber);
 }
 
 .com-events > ul > li > div {
@@ -44,23 +51,24 @@
 }
 
 .com-events .com-events-frequency {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
   width: fit-content;
-  margin: 0 0 var(--space-m);
-  padding: var(--space-xs) var(--space-s);
-  border-radius: var(--radius-xs);
-  font-family: var(--body-font-family);
-  font-size: var(--body-font-size-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  line-height: 1.1;
-  font-weight: 700;
-  color: var(--link-color);
-  background: var(--surface-muted);
+  min-height: var(--tc-control-height-s);
+  margin: 0 0 var(--tc-space-150);
+  padding: 3px 9px;
+  border-radius: var(--tc-radius-chip);
+  font-family: var(--tc-font-family);
+  font-size: var(--tc-font-size-75);
+  line-height: 1.3;
+  font-weight: var(--tc-font-weight-bold);
+  color: var(--tc-color-control-text);
+  background: var(--tc-color-control);
 }
 
 .com-events .com-events-title {
-  margin: 0 0 var(--space-s);
+  margin: 0 0 var(--tc-space-50);
 }
 
 .com-events .com-events-title h1,
@@ -70,12 +78,12 @@
 .com-events .com-events-title h5,
 .com-events .com-events-title h6 {
   margin: 0;
-  font-family: var(--heading-font-family);
-  font-size: var(--heading-font-size-s);
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-  font-weight: 700;
-  color: var(--text-color);
+  font-family: var(--tc-font-family);
+  font-size: var(--tc-font-size-200);
+  line-height: var(--tc-line-height-heading);
+  letter-spacing: normal;
+  font-weight: var(--tc-font-weight-bold);
+  color: var(--tc-color-text-strong);
 }
 
 .com-events .com-events-title strong {
@@ -83,20 +91,20 @@
 }
 
 .com-events .com-events-duration {
-  margin: 0 0 var(--space-m);
-  font-family: var(--body-font-family);
-  font-size: var(--body-font-size-s);
-  line-height: 1.3;
-  font-weight: 500;
-  color: var(--text-muted);
+  margin: 0 0 var(--tc-space-150);
+  font-family: var(--tc-font-family);
+  font-size: var(--tc-font-size-75);
+  line-height: var(--tc-line-height-body);
+  font-weight: var(--tc-font-weight-regular);
+  color: var(--tc-color-text-subdued);
 }
 
 .com-events .com-events-description {
   margin-top: 0;
-  font-family: var(--body-font-family);
-  font-size: var(--body-font-size-s);
-  line-height: 1.45;
-  color: var(--text-muted);
+  font-family: var(--tc-font-family);
+  font-size: var(--tc-font-size-100);
+  line-height: var(--tc-line-height-body);
+  color: var(--tc-color-text);
 }
 
 @media (width <= 900px) {
@@ -114,6 +122,6 @@
   .com-events .com-events-title h4,
   .com-events .com-events-title h5,
   .com-events .com-events-title h6 {
-    font-size: var(--heading-font-size-xs);
+    font-size: var(--tc-font-size-200);
   }
 }

@@ -94,6 +94,20 @@ function formatEventTime(date) {
   }).format(date);
 }
 
+/** Calendar-leaf tile (month over day) shown in the card's top band. */
+function buildCalendarTile(date) {
+  const tile = document.createElement('span');
+  tile.className = 'events-card-cal';
+  const month = document.createElement('span');
+  month.className = 'events-card-cal-month';
+  month.textContent = new Intl.DateTimeFormat(undefined, { month: 'short' }).format(date);
+  const day = document.createElement('span');
+  day.className = 'events-card-cal-day';
+  day.textContent = new Intl.DateTimeFormat(undefined, { day: 'numeric' }).format(date);
+  tile.append(month, day);
+  return tile;
+}
+
 function filterAndSortEvents(data) {
   const now = new Date();
   const maxEvents = 10;
@@ -175,7 +189,15 @@ function buildEventCard(row) {
   badge.className = 'events-card-badge';
   badge.textContent = isUpcoming ? formatRelativeBadge(row.parsedDate) : 'Past';
   badge.setAttribute('aria-hidden', 'true');
-  li.prepend(badge);
+
+  // Tinted top band — gives the card visual weight comparable to the photo
+  // band on community cards. Decorative: the full date is repeated below.
+  const head = document.createElement('div');
+  head.className = 'events-card-head';
+  head.setAttribute('aria-hidden', 'true');
+  if (row.parsedDate) head.append(buildCalendarTile(row.parsedDate));
+  head.append(badge);
+  li.prepend(head);
 
   const body = document.createElement('div');
   body.className = 'events-card-body';

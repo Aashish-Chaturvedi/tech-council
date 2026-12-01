@@ -7,8 +7,8 @@ header .skip-link {
   left: 0;
   z-index: 100;
   padding: 12px 20px;
-  background: var(--link-color);
-  color: white;
+  background: var(--tc-color-accent);
+  color: var(--tc-color-on-accent);
   text-decoration: none;
   font-weight: 600;
   border-radius: 0 0 8px;
@@ -17,24 +17,22 @@ header .skip-link {
 
 header .skip-link:focus {
   top: 0;
-  outline: 3px solid var(--color-primary);
+  outline: 2px solid var(--tc-color-focus);
   outline-offset: 2px;
 }
 
 /* header and nav layout */
 header .nav-wrapper {
-  background-color: var(--background-color);
+  background-color: var(--tc-color-canvas);
   width: 100%;
   z-index: 100;
   position: fixed;
-  backdrop-filter: saturate(180%) blur(10px);
-  box-shadow: var(--shadow-sm);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* Enhanced shadow when scrolled */
+/* Hairline separator once content scrolls beneath the shell */
 header .nav-wrapper.scrolled {
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 1px 0 var(--tc-color-border);
 }
 
 /* Optional: Hide header on scroll down */
@@ -57,7 +55,7 @@ header nav {
   margin: auto;
   max-width: 1248px;
   height: var(--nav-height);
-  padding: 0 24px;
+  padding: 0 var(--tc-space-200);
   font-family: var(--body-font-family);
 }
 
@@ -74,9 +72,9 @@ header nav[aria-expanded='true'] {
   header nav {
     display: flex;
     justify-content: flex-start;
-    gap: 0 32px;
+    gap: 0 var(--tc-space-300);
     max-width: 1264px;
-    padding: 0 32px;
+    padding: 0 var(--tc-space-300);
   }
 
   header nav[aria-expanded='true'] {
@@ -91,11 +89,11 @@ header nav p {
 }
 
 header nav a:any-link {
-  color: var(--text-muted);
+  color: var(--tc-color-control-text);
   font-weight: 500;
-  font-size: 15px;
+  font-size: var(--tc-font-size-100);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 /* hamburger */
@@ -112,7 +110,7 @@ header nav .nav-hamburger button {
   border: 0;
   border-radius: 0;
   padding: 0;
-  background-color: var(--background-color);
+  background-color: transparent;
   color: inherit;
   overflow: initial;
   text-overflow: initial;
@@ -191,7 +189,7 @@ header .nav-brand {
 
 @media (width >= 900px) {
   header .nav-brand {
-    margin-right: 100px;
+    margin-right: var(--tc-space-400);
     flex-shrink: 0;
     font-size: 0;
   }
@@ -221,11 +219,10 @@ header .nav-brand .nav-brand-logo {
 }
 
 header .nav-brand .nav-brand-text {
-  font-size: 18px;
-  font-weight: 700;
+  font-size: var(--tc-font-size-200);
+  font-weight: var(--tc-font-weight-bold);
   line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--text-color);
+  color: var(--tc-color-text-strong);
 }
 
 header .nav-brand a:hover,
@@ -239,13 +236,9 @@ header nav .nav-brand a:hover img {
 }
 
 @media (width >= 900px) {
-  header .nav-brand .nav-brand-text {
-    font-size: 20px;
-  }
-
   header .nav-brand .nav-brand-logo {
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
   }
 }
 
@@ -266,7 +259,7 @@ header nav[aria-expanded='true'] .nav-sections {
 header nav .nav-sections ul {
   list-style: none;
   padding-left: 0;
-  font-size: 15px;
+  font-size: var(--tc-font-size-100);
   font-weight: 500;
 }
 
@@ -321,7 +314,7 @@ header nav .nav-sections ul > li > ul > li {
 
   header nav .nav-sections ul {
     display: flex;
-    gap: 24px;
+    gap: var(--tc-space-50);
     margin: 0;
   }
 
@@ -330,33 +323,25 @@ header nav .nav-sections ul > li > ul > li {
     position: relative;
   }
 
-  /* top-level links: compact hit area + clean underline indicator */
+  /* top-level links: Spectrum quiet action buttons */
   header nav .nav-sections .default-content-wrapper > ul > li > a {
-    display: inline-block;
-    position: relative;
-    padding: 6px 2px;
-    transition: color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    height: var(--tc-control-height-m);
+    padding: 0 var(--tc-space-150);
+    border-radius: var(--tc-radius-m);
   }
 
-  header nav .nav-sections .default-content-wrapper > ul > li > a:hover,
-  header nav .nav-sections .default-content-wrapper > ul > li > a:focus-visible {
-    color: var(--link-color);
+  header nav .nav-sections .default-content-wrapper > ul > li > a:hover {
+    background-color: var(--tc-color-control);
+    color: var(--tc-color-text-strong);
   }
 
-  /* Active page indicator - link color text + straight underline */
+  /* Active page indicator - selected quiet button */
   header nav .nav-sections .default-content-wrapper > ul > li > a.active {
-    color: var(--link-color);
-    font-weight: 600;
-  }
-
-  header nav .nav-sections .default-content-wrapper > ul > li > a.active::after {
-    content: '';
-    position: absolute;
-    left: 2px;
-    right: 2px;
-    bottom: -2px;
-    height: 2px;
-    background: var(--link-color);
+    background-color: var(--tc-color-control);
+    color: var(--tc-color-text-strong);
+    font-weight: var(--tc-font-weight-bold);
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul {
@@ -370,12 +355,12 @@ header nav .nav-sections ul > li > ul > li {
     left: -24px;
     width: 240px;
     top: 150%;
-    padding: 12px;
-    background-color: var(--background-color);
+    padding: var(--tc-space-100);
+    background-color: var(--tc-color-surface);
     white-space: initial;
-    border-radius: 12px;
-    box-shadow: var(--shadow-md);
-    border: 1px solid var(--border-subtle);
+    border-radius: var(--tc-radius-m);
+    box-shadow: var(--tc-shadow-elevated);
+    border: 1px solid var(--tc-color-border);
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul::before {
@@ -387,7 +372,7 @@ header nav .nav-sections ul > li > ul > li {
     height: 0;
     border-left: 8px solid transparent;
     border-right: 8px solid transparent;
-    border-bottom: 8px solid var(--background-color);
+    border-bottom: 8px solid var(--tc-color-surface);
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul > li {
@@ -396,53 +381,181 @@ header nav .nav-sections ul > li > ul > li {
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul a {
     display: block;
-    padding: 10px 8px;
-    border-radius: 8px;
-    color: var(--text-color);
+    padding: var(--tc-space-100);
+    border-radius: var(--tc-radius-s);
+    color: var(--tc-color-control-text);
   }
 
   header nav .nav-sections .default-content-wrapper > ul > li > ul a:hover,
   header nav .nav-sections .default-content-wrapper > ul > li > ul a:focus-visible {
-    background: var(--light-color);
+    background: var(--tc-color-control);
     color: inherit;
     outline: none;
   }
 }
 
-/* tools */
+/* tools: round quiet icon buttons with popovers (profile) */
 header nav .nav-tools {
   grid-area: tools;
-}
-
-header nav .nav-account {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 16px;
+  justify-content: flex-end;
+  gap: var(--tc-space-100);
+}
+
+/* popovers anchor to the tools group's right edge so they never overflow */
+header nav .nav-tool {
+  position: static;
+}
+
+header nav .nav-tool .nav-tool-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tc-control-height-m);
+  min-height: 0;
+  height: var(--tc-control-height-m);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: transparent;
+  color: var(--tc-color-control-text);
+}
+
+header nav .nav-tool .nav-tool-button:hover,
+header nav .nav-tool.is-open > .nav-tool-button {
+  background-color: var(--tc-color-control);
+  color: var(--tc-color-text-strong);
+}
+
+header nav .nav-tool .nav-tool-button:focus-visible {
+  outline: 2px solid var(--tc-color-focus);
+  outline-offset: 2px;
+}
+
+header nav .nav-tool-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+header nav .nav-popover {
+  position: absolute;
+  top: calc(100% + var(--tc-space-100));
+  right: 0;
+  z-index: 110;
+  box-sizing: border-box;
+  width: min(340px, 100vw - 2 * var(--tc-space-200));
+  padding: var(--tc-space-200);
+  background-color: var(--tc-color-surface);
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 16%);
+  white-space: normal;
+}
+
+header nav .nav-popover[hidden] {
+  display: none;
+}
+
+/* profile menu */
+header nav .nav-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #5258e4 0%, var(--tc-color-accent) 100%);
+  color: var(--tc-color-on-accent);
+  font-weight: var(--tc-font-weight-bold);
+  letter-spacing: 0.02em;
+}
+
+header nav .nav-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+header nav .nav-avatar-s {
+  width: 28px;
+  height: 28px;
+  font-size: 12px;
+}
+
+header nav .nav-avatar-l {
+  width: 64px;
+  height: 64px;
+  font-size: 24px;
+}
+
+header nav .nav-account .nav-popover {
+  width: min(320px, 100vw - 2 * var(--tc-space-200));
+  padding: var(--tc-space-300) var(--tc-space-100) var(--tc-space-100);
+}
+
+header nav .nav-account-card {
+  display: flex;
+  align-items: center;
+  gap: var(--tc-space-200);
+  padding: 0 var(--tc-space-200) var(--tc-space-200);
+}
+
+header nav .nav-account-who {
+  min-width: 0;
+}
+
+header nav .nav-account-who p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 header nav .nav-account-name {
-  max-width: 20ch;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  color: var(--text-color);
-  font-size: 15px;
-  font-weight: 600;
+  color: var(--tc-color-text-strong);
+  font-size: var(--tc-font-size-300);
+  font-weight: var(--tc-font-weight-bold);
+  line-height: 1.3;
 }
 
-header nav .nav-account a:any-link {
-  color: var(--link-color);
-  font-weight: 600;
+header nav .nav-account-email {
+  color: var(--tc-color-text);
+  font-size: var(--tc-font-size-100);
+  line-height: 1.5;
 }
 
-header nav .nav-account a:hover {
-  text-decoration: underline;
+header nav .nav-account-links {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--tc-space-100);
+  border-bottom: 2px solid var(--tc-color-border);
 }
 
-@media (width < 600px) {
-  header nav .nav-account-name {
-    display: none;
-  }
+header nav .nav-account .nav-popover a:any-link {
+  display: block;
+  padding: var(--tc-space-100) var(--tc-space-200);
+  border-radius: var(--tc-radius-m);
+  color: var(--tc-color-text-strong);
+  font-size: var(--tc-font-size-200);
+  font-weight: var(--tc-font-weight-regular);
+  line-height: 1.5;
+}
+
+header nav .nav-account .nav-popover a.nav-account-signout {
+  margin-top: var(--tc-space-100);
+}
+
+header nav .nav-account .nav-popover a:hover,
+header nav .nav-account .nav-popover a:focus-visible {
+  background-color: var(--tc-color-control);
+  outline: none;
+}
+
+header nav .nav-tools a.nav-signin:any-link {
+  margin: 0;
+  color: var(--tc-color-on-accent);
 }
 
 @media (width >= 900px) {
@@ -455,45 +568,40 @@ header nav .nav-account a:hover {
 @media (width < 900px) {
   header nav[aria-expanded='true'] .nav-sections ul > li {
     padding: 12px 0;
-    border-bottom: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--tc-color-border);
   }
 
   header nav[aria-expanded='true'] .nav-sections a {
     display: block;
-    padding: 12px 8px;
-    border-radius: 8px;
+    padding: var(--tc-space-150) var(--tc-space-100);
+    border-radius: var(--tc-radius-m);
   }
 
   header nav[aria-expanded='true'] .nav-sections a:hover,
   header nav[aria-expanded='true'] .nav-sections a:active {
-    background-color: var(--light-color);
+    background-color: var(--tc-color-control);
   }
 
-  /* Active link styling for mobile - blue text + underline */
+  /* Active link styling for mobile - selected quiet button */
   header nav[aria-expanded='true'] .nav-sections a.active {
-    color: var(--link-color);
-    font-weight: 600;
-    border-bottom: 2px solid var(--link-color);
-    background-color: transparent;
-  }
-
-  header nav[aria-expanded='true'] .nav-sections a.active:hover {
-    background-color: var(--light-color);
+    color: var(--tc-color-text-strong);
+    font-weight: var(--tc-font-weight-bold);
+    background-color: var(--tc-color-control);
   }
 }
 
 /* focus visibility for all nav links - keyboard accessible, no clipped ring */
 header nav a:any-link:focus-visible {
-  outline: 2px solid var(--link-color);
+  outline: 2px solid var(--tc-color-focus);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: var(--tc-radius-m);
   box-shadow: none;
 }
 
 /* Hamburger button focus state */
 header nav .nav-hamburger button:focus-visible {
-  outline: 3px solid var(--link-color);
-  outline-offset: 4px;
+  outline: 2px solid var(--tc-color-focus);
+  outline-offset: 2px;
   border-radius: 4px;
 }
 
